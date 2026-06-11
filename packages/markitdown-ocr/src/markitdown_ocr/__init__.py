@@ -7,7 +7,7 @@ markitdown-ocr: OCR plugin for MarkItDown
 Adds LLM Vision-based text extraction from images embedded in PDF, DOCX, PPTX, and XLSX files.
 """
 
-from ._plugin import __plugin_interface_version__, register_converters
+from ._plugin import MarkItDownOCR, __plugin_interface_version__, register_converters
 from .__about__ import __version__
 from ._ocr_service import (
     OCRResult,
@@ -22,6 +22,7 @@ __all__ = [
     "__version__",
     "__plugin_interface_version__",
     "register_converters",
+    "MarkItDownOCR",
     "OCRResult",
     "LLMVisionOCRService",
     "PdfConverterWithOCR",

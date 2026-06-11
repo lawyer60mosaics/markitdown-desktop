@@ -135,7 +135,10 @@ class MarkItDown:
         ):  # Default to True when not specified
             self.enable_builtins(**kwargs)
 
-        if enable_plugins:
+        explicit_plugins = kwargs.get("plugins")
+        if explicit_plugins is not None and enable_plugins is False:
+            raise ValueError("plugins cannot be provided when enable_plugins=False")
+        if explicit_plugins is not None or enable_plugins:
             self.enable_plugins(**kwargs)
 
     def enable_builtins(self, **kwargs) -> None:
@@ -259,8 +262,9 @@ class MarkItDown:
         This method should only be called once, if plugins were initially disabled.
         """
         if not self._plugins_enabled:
-            # Load plugins
-            plugins = _load_plugins()
+            plugins = kwargs.get("plugins")
+            if plugins is None:
+                plugins = _load_plugins()
             assert plugins is not None
             for plugin in plugins:
                 try:

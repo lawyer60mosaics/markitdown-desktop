@@ -16,6 +16,13 @@ from ._xlsx_converter_with_ocr import XlsxConverterWithOCR
 __plugin_interface_version__ = 1
 
 
+class MarkItDownOCR:
+    """Explicit OCR plugin object for programmatic MarkItDown setup."""
+
+    def register_converters(self, markitdown: MarkItDown, **kwargs: Any) -> None:
+        register_converters(markitdown, **kwargs)
+
+
 def register_converters(markitdown: MarkItDown, **kwargs: Any) -> None:
     """
     Register OCR-enhanced converters with MarkItDown.

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+build/
+.tmp/
+src-tauri/target/
+src-tauri/gen/
+src-tauri/sidecars/markitdown_desktop_worker.exe
